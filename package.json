@@ -14,7 +14,9 @@
   "files": [
     "bin",
     "src",
-    "public"
+    "public",
+    "docs",
+    "README.md"
   ],
   "scripts": {
     "start": "node ./bin/cli.js"
@@ -22,5 +24,22 @@
   "engines": {
     "node": ">=18"
   },
-  "license": "ISC"
+  "license": "ISC",
+  "author": "KeshavSoft",
+  "homepage": "https://keshavsoft.github.io/json-api-builder-cli/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keshavsoft/json-api-builder-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/keshavsoft/json-api-builder-cli/issues"
+  },
+  "keywords": [
+    "json-api-builder",
+    "cli",
+    "npx",
+    "monaco",
+    "tree",
+    "keshavsoft"
+  ]
 }

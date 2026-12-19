@@ -4,6 +4,19 @@ An `npx`-runnable CLI with a built-in HTTP server and Monaco Editor UI.
 
 Run it inside **any** folder — it reads `process.cwd()` recursively as JSON and displays the tree in your browser without writing anything to the target folder.
 
+## Links
+
+- **npm:** https://www.npmjs.com/package/json-api-builder-cli
+- **GitHub:** https://github.com/keshavsoft/json-api-builder-cli
+- **Issues:** https://github.com/keshavsoft/json-api-builder-cli/issues
+- **GitHub Pages (HTML Story):** https://keshavsoft.github.io/json-api-builder-cli/
+
+### Connected Ecosystem
+
+- **Templates:** [GitHub](https://github.com/keshavsoft/json-api-builder-input-templates) · [npm](https://www.npmjs.com/package/json-api-builder-input-templates) · [Pages](https://keshavsoft.github.io/json-api-builder-input-templates/) — ESTree AST base templates (`app`, `routes`, `end-points`) + `*.layout.json` spacing rules.
+- **Snippets:** [GitHub](https://github.com/keshavsoft/json-api-builder-input-snippets) · [npm](https://www.npmjs.com/package/json-api-builder-input-snippets) · [Pages](https://keshavsoft.github.io/json-api-builder-input-snippets/) — reusable `import` and `mount` ESTree AST splice fragments.
+- **Input Docs Story:** [GitHub](https://github.com/keshavsoft/json-api-builder-input-docs) · [Pages](https://keshavsoft.github.io/json-api-builder-input-docs/) · [v2 Hook-Up Story](https://keshavsoft.github.io/json-api-builder-input-docs/monaco/v2/story/) — static HTML storyteller connecting templates and snippets.
+
 ## Usage
 
 ```bash
@@ -39,6 +52,7 @@ json-api-builder-cli/
 │   ├── index.html    # Monaco Editor UI
 │   ├── style.css
 │   └── app.js
+├── docs/
+│   └── index.html    # GitHub Pages HTML story linking the full ecosystem
 └── package.json
 ```
-# json-api-builder-cli
