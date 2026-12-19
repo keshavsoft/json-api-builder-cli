@@ -27,7 +27,7 @@ const start = async () => {
     setText("rootPathId", info.rootDir);
 
     const editorApi = await editors({ treeJson });
-    addListeners({ editors: editorApi });
+    addListeners({ editors: editorApi, treeJson });
 
     setText("statusTextId", `GET /api/tree · ready (${new Date().toLocaleTimeString()})`);
 };

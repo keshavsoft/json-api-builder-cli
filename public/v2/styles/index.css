@@ -32,7 +32,7 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 12px 20px;
+    padding: 10px 18px;
     border-bottom: 1px solid var(--line);
     background: var(--wash);
     flex-wrap: wrap;
@@ -85,8 +85,8 @@ body {
     background: #fff;
     color: var(--ink);
     border-radius: 6px;
-    padding: 6px 12px;
-    font-size: 13px;
+    padding: 5px 11px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -108,9 +108,93 @@ body {
 }
 
 .workspace {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+}
+
+.explorer {
     display: flex;
     flex-direction: column;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    min-height: 0;
+}
+
+.explorer-toolbar {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.explorer-toolbar .btn {
     flex: 1;
+}
+
+.target-bar {
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.target-bar code {
+    color: var(--blue);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 600;
+}
+
+.explorer-tree {
+    flex: 1;
+    overflow: auto;
+    padding: 6px 0;
+}
+
+.tree-node {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+    padding: 5px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.tree-node:hover {
+    background: #edf3fb;
+}
+
+.tree-node.selected {
+    background: #dbeafe;
+    color: var(--blue-dark);
+    font-weight: 600;
+}
+
+.tree-node.is-file {
+    color: var(--muted);
+    cursor: default;
+}
+
+.tree-icon {
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.editor-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     min-height: 0;
 }
 
@@ -119,7 +203,7 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 6px 20px;
+    padding: 6px 16px;
     font-size: 12px;
     color: var(--muted);
     border-bottom: 1px solid var(--line);
@@ -128,4 +212,16 @@ body {
 .editor {
     flex: 1;
     min-height: 0;
+}
+
+@media (max-width: 720px) {
+    .workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: 240px minmax(0, 1fr);
+    }
+
+    .explorer {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+    }
 }

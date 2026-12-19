@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readTree } from "./tree.js";
+import { createFolder, createFile } from "./fsOps.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_V2_DIR = path.resolve(__dirname, "../../public/v2");
@@ -21,6 +22,31 @@ const MIME_TYPES = {
 function sendJson(res, statusCode, payload) {
     res.writeHead(statusCode, { "Content-Type": "application/json; charset=utf-8" });
     res.end(JSON.stringify(payload, null, 2));
+}
+
+function readJsonBody(req) {
+    return new Promise((resolve, reject) => {
+        let body = "";
+        req.on("data", (chunk) => {
+            body += chunk;
+            if (body.length > 1024 * 1024) {
+                reject(new Error("Request body too large."));
+                req.destroy();
+            }
+        });
+        req.on("end", () => {
+            if (!body.trim()) {
+                resolve({});
+                return;
+            }
+            try {
+                resolve(JSON.parse(body));
+            } catch {
+                reject(new Error("Invalid JSON body."));
+            }
+        });
+        req.on("error", reject);
+    });
 }
 
 function serveStatic(reqPath, res) {
@@ -76,6 +102,51 @@ export function startServer({ rootDir = process.cwd(), port = 3000 } = {}) {
                 format: "tree.json",
                 rootDir: resolvedRoot
             });
+            return;
+        }
+
+        if (req.method === "POST" && pathname === "/api/folder") {
+            readJsonBody(req)
+                .then((body) => {
+                    const result = createFolder(resolvedRoot, body.path);
+                    sendJson(res, 200, { ok: true, ...result, tree: readTree(resolvedRoot) });
+                })
+                .catch((err) => {
+                    sendJson(res, 400, { ok: false, error: err.message });
+                });
+            return;
+        }
+
+        if (req.method === "POST" && pathname === "/api/app") {
+            const simpleAppContent = [
+                'import { Hono } from "hono";',
+                "",
+                "const app = new Hono();",
+                "",
+                'app.get("/", (c) => c.text("Hello from json-api-builder-cli"));',
+                "",
+                "export default app;",
+                ""
+            ].join("\n");
+
+            try {
+                const result = createFile(resolvedRoot, "app.js", simpleAppContent);
+                sendJson(res, 200, { ok: true, ...result, tree: readTree(resolvedRoot) });
+            } catch (err) {
+                sendJson(res, 400, { ok: false, error: err.message });
+            }
+            return;
+        }
+
+        if (req.method === "POST" && pathname === "/api/file") {
+            readJsonBody(req)
+                .then((body) => {
+                    const result = createFile(resolvedRoot, body.path);
+                    sendJson(res, 200, { ok: true, ...result, tree: readTree(resolvedRoot) });
+                })
+                .catch((err) => {
+                    sendJson(res, 400, { ok: false, error: err.message });
+                });
             return;
         }
 

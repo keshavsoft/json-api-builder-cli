@@ -1,8 +1,8 @@
 import bindings from "./bindings.json" with { type: "json" };
 import actions from "./actions.js";
 
-const startFunc = ({ editors }, container = document.body) => {
-    actions.setContext({ editors });
+const startFunc = ({ editors, treeJson }, container = document.body) => {
+    actions.setContext({ editors, treeJson });
 
     for (const binding of bindings) {
         container.addEventListener(binding.event, (event) => {

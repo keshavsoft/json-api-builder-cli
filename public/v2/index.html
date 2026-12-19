@@ -16,18 +16,32 @@
             <span id="rootPathId" class="root-path">Loading...</span>
         </div>
         <div class="actions">
-            <button id="refreshTreeButtonId" class="btn primary" type="button">Refresh Tree</button>
+            <button id="refreshTreeButtonId" class="btn" type="button">Refresh</button>
             <button id="copyTreeButtonId" class="btn" type="button">Copy JSON</button>
             <button id="downloadTreeButtonId" class="btn" type="button">Download tree.json</button>
         </div>
     </header>
 
     <main class="workspace">
-        <div class="status-bar">
-            <span id="statusTextId">Loading tree.json from GET /api/tree...</span>
-            <span>Objects = folders · Strings = files</span>
-        </div>
-        <div id="treeEditorId" class="editor" aria-label="tree.json Monaco Editor"></div>
+        <aside class="explorer" aria-label="Folder and file explorer">
+            <div class="explorer-toolbar">
+                <button id="createAppButtonId" class="btn primary" type="button">+ app.js</button>
+                <button id="createFolderButtonId" class="btn" type="button">+ Folder</button>
+                <button id="createFileButtonId" class="btn" type="button">+ File</button>
+            </div>
+            <div class="target-bar">
+                Target: <code id="selectedPathId">.</code>
+            </div>
+            <div id="explorerTreeId" class="explorer-tree"></div>
+        </aside>
+
+        <section class="editor-pane">
+            <div class="status-bar">
+                <span id="statusTextId">Loading tree.json from GET /api/tree...</span>
+                <span>Objects = folders · Strings = files</span>
+            </div>
+            <div id="treeEditorId" class="editor" aria-label="tree.json Monaco Editor"></div>
+        </section>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
