@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>json-api-builder-cli</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand-group">
+            <span class="brand">json-api-builder-cli</span>
+            <span id="rootPath" class="root-path">Loading...</span>
+        </div>
+        <div class="actions">
+            <button id="refreshBtn" type="button">Refresh Tree</button>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <div id="statusBar" class="status-bar">Loading workspace tree...</div>
+        <div id="editor" class="editor" aria-label="Workspace tree JSON editor"></div>
+        <pre id="fallbackEditor" class="fallback-editor" hidden></pre>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script type="module" src="./app.js"></script>
+</body>
+
+</html>
