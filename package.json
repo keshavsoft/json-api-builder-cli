@@ -6,13 +6,14 @@
   "bin": {
     "json-api-builder-cli": "./bin/cli.js"
   },
-  "main": "./src/v4/index.js",
+  "main": "./src/v5/index.js",
   "exports": {
-    ".": "./src/v4/index.js",
+    ".": "./src/v5/index.js",
     "./v1": "./src/v1/index.js",
     "./v2": "./src/v2/index.js",
     "./v3": "./src/v3/index.js",
-    "./v4": "./src/v4/index.js"
+    "./v4": "./src/v4/index.js",
+    "./v5": "./src/v5/index.js"
   },
   "files": [
     "bin",
@@ -46,7 +47,9 @@
     "keshavsoft"
   ],
   "dependencies": {
+    "acorn": "^8.19.2",
     "astring": "^1.9.0",
+    "json-api-builder-input-snippets": "^1.0.0",
     "json-api-builder-input-templates": "^1.1.1"
   }
 }

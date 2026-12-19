@@ -3,6 +3,7 @@ import { startServer as startV1 } from "../src/v1/index.js";
 import { startServer as startV2 } from "../src/v2/index.js";
 import { startServer as startV3 } from "../src/v3/index.js";
 import { startServer as startV4 } from "../src/v4/index.js";
+import { startServer as startV5 } from "../src/v5/index.js";
 
 function parsePort(argv) {
     const portFlagIndex = argv.findIndex((arg) => arg === "--port" || arg === "-p");
@@ -26,13 +27,15 @@ const args = process.argv.slice(2);
 const rootDir = process.cwd();
 const port = parsePort(args);
 
-let start = startV4;
+let start = startV5;
 if (args.includes("--v1")) {
     start = startV1;
 } else if (args.includes("--v2")) {
     start = startV2;
 } else if (args.includes("--v3")) {
     start = startV3;
+} else if (args.includes("--v4")) {
+    start = startV4;
 }
 
 start({ rootDir, port }).catch((err) => {

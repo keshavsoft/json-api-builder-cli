@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>json-api-builder-input-snippets</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            --ink: #182230;
+            --muted: #617083;
+            --line: #e4eaf0;
+            --blue: #1769d2;
+            --wash: #f4f8fc;
+        }
+
+        * { box-sizing: border-box; }
+        body { margin: 0; color: var(--ink); font: 16px/1.7 system-ui, -apple-system, Segoe UI, sans-serif; background: #fff; }
+        header { padding: 18px max(24px, calc((100% - 1120px)/2)); border-bottom: 1px solid var(--line); display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+        .brand { font-weight: 750; font-size: 19px; color: var(--blue); text-decoration: none; }
+        nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
+        a { color: var(--blue); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        main { max-width: 1040px; margin: 0 auto; padding: 52px 24px 72px; }
+        h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.12; letter-spacing: -.03em; margin: 0 0 12px; }
+        p { color: var(--muted); margin: 0 0 28px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .card { display: block; border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: #fff; color: var(--ink); }
+        .card:hover { border-color: var(--blue); background: var(--wash); text-decoration: none; }
+        .card h2 { margin: 0 0 6px; font-size: 19px; color: var(--blue); }
+        .card p { margin: 0; font-size: 14px; color: var(--muted); }
+        footer { max-width: 1040px; margin: 0 auto; padding: 20px 24px 48px; border-top: 1px solid var(--line); display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="brand" href="./index.html">json-api-builder-input-snippets</a>
+        <nav>
+            <a href="./monaco/index.html">Monaco Studio</a>
+            <a href="./json/v1/index.json">v1/index.json</a>
+            <a href="https://github.com/keshavsoft/json-api-builder-input-snippets" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.npmjs.com/package/json-api-builder-input-snippets" target="_blank" rel="noopener noreferrer">npm</a>
+        </nav>
+    </header>
+    <main>
+        <h1>JSON API Builder Input Snippets</h1>
+        <p>Pure, versioned ESTree AST splice snippets (<code>import</code>, <code>mount</code>) — ready to import from npm or fetch from GitHub Pages.</p>
+        <div class="grid">
+            <a class="card" href="./monaco/v1/json/">
+                <h2>Complete JSON</h2>
+                <p>Browse the full <code>v1/index.json</code> bundle with JSONPath autocomplete.</p>
+            </a>
+            <a class="card" href="./monaco/v1/app/">
+                <h2>app</h2>
+                <p><code>app.js</code> snippets: <code>import</code>, <code>mount</code>.</p>
+            </a>
+            <a class="card" href="./monaco/v1/routes/">
+                <h2>routes</h2>
+                <p><code>routes.js</code> snippets: <code>import</code>, <code>mount</code>.</p>
+            </a>
+            <a class="card" href="./monaco/v1/end-points/">
+                <h2>end-points</h2>
+                <p><code>endpoints.js</code> snippets: <code>import</code>, <code>mount</code>.</p>
+            </a>
+        </div>
+    </main>
+    <footer>
+        <a href="https://www.npmjs.com/package/json-api-builder-input-snippets" target="_blank" rel="noopener noreferrer">npm package</a>
+        <a href="https://github.com/keshavsoft/json-api-builder-input-snippets" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+        <a href="https://github.com/keshavsoft/json-api-builder-input-templates" target="_blank" rel="noopener noreferrer">Templates repo</a>
+        <a href="./monaco/v1/">Monaco v1</a>
+        <a href="./json/v1/index.json">v1/index.json</a>
+    </footer>
+</body>
+
+</html>

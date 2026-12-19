@@ -1,0 +1,37 @@
+[
+  {
+    "event": "click",
+    "selector": "#queryJsonPathButtonId",
+    "action": "queryJsonPathAction"
+  },
+  {
+    "event": "click",
+    "selector": "#copyResultButtonId",
+    "action": "copyResultAction"
+  },
+  {
+    "event": "focusin",
+    "selector": "#jsonPathInputId",
+    "action": "jsonPathFocusAction"
+  },
+  {
+    "event": "input",
+    "selector": "#jsonPathInputId",
+    "action": "jsonPathInputAction"
+  },
+  {
+    "event": "keydown",
+    "selector": "#jsonPathInputId",
+    "action": "jsonPathKeydownAction"
+  },
+  {
+    "event": "click",
+    "selector": ".jsonpath-option",
+    "action": "selectSuggestionAction"
+  },
+  {
+    "event": "pointerdown",
+    "selector": "body",
+    "action": "handleDocumentPointerDownAction"
+  }
+]

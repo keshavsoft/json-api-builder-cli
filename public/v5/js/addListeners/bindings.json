@@ -1,0 +1,42 @@
+[
+  {
+    "event": "click",
+    "selector": "#createAppButtonId",
+    "action": "createAppAction"
+  },
+  {
+    "event": "click",
+    "selector": "#createRoutesButtonId",
+    "action": "createRoutesAction"
+  },
+  {
+    "event": "click",
+    "selector": "#refreshTreeButtonId",
+    "action": "refreshTreeAction"
+  },
+  {
+    "event": "click",
+    "selector": "#copyTreeButtonId",
+    "action": "copyTreeAction"
+  },
+  {
+    "event": "click",
+    "selector": "#downloadTreeButtonId",
+    "action": "downloadTreeAction"
+  },
+  {
+    "event": "click",
+    "selector": "#createFolderButtonId",
+    "action": "createFolderAction"
+  },
+  {
+    "event": "click",
+    "selector": "#createFileButtonId",
+    "action": "createFileAction"
+  },
+  {
+    "event": "click",
+    "selector": ".tree-node[data-type='directory']",
+    "action": "selectFolderAction"
+  }
+]

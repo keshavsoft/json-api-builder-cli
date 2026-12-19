@@ -1,0 +1,39 @@
+{
+  "name": "json-api-builder-input-snippets",
+  "version": "1.0.0",
+  "description": "Versioned ESTree AST snippets for KeshavSoft JSON API Builder.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./v1": "./src/v1/index.js"
+  },
+  "files": [
+    "src",
+    "docs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "KeshavSoft",
+  "scripts": {
+    "build:json": "node scripts/sync-latest-json.mjs",
+    "test": "node --test"
+  },
+  "homepage": "https://keshavsoft.github.io/json-api-builder-input-snippets/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keshavsoft/json-api-builder-input-snippets.git"
+  },
+  "bugs": {
+    "url": "https://github.com/keshavsoft/json-api-builder-input-snippets/issues"
+  },
+  "keywords": [
+    "json-api-builder",
+    "estree",
+    "snippets",
+    "keshavsoft"
+  ]
+}
