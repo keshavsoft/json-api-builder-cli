@@ -1,0 +1,605 @@
+{
+  "version": "v1",
+  "templates": {
+    "app": {
+      "sendInput": {
+        "type": "Program",
+        "sourceType": "module",
+        "body": [
+          {
+            "type": "ImportDeclaration",
+            "specifiers": [
+              {
+                "type": "ImportSpecifier",
+                "imported": {
+                  "type": "Identifier",
+                  "name": "Hono"
+                },
+                "local": {
+                  "type": "Identifier",
+                  "name": "Hono"
+                }
+              }
+            ],
+            "source": {
+              "type": "Literal",
+              "value": "hono",
+              "raw": "\"hono\""
+            }
+          },
+          {
+            "type": "ImportDeclaration",
+            "specifiers": [
+              {
+                "type": "ImportSpecifier",
+                "imported": {
+                  "type": "Identifier",
+                  "name": "serveStatic"
+                },
+                "local": {
+                  "type": "Identifier",
+                  "name": "serveStatic"
+                }
+              }
+            ],
+            "source": {
+              "type": "Literal",
+              "value": "@hono/node-server/serve-static",
+              "raw": "'@hono/node-server/serve-static'"
+            }
+          },
+          {
+            "type": "VariableDeclaration",
+            "kind": "const",
+            "declarations": [
+              {
+                "type": "VariableDeclarator",
+                "id": {
+                  "type": "Identifier",
+                  "name": "input"
+                },
+                "init": {
+                  "type": "ObjectExpression",
+                  "properties": [
+                    {
+                      "type": "Property",
+                      "key": {
+                        "type": "Identifier",
+                        "name": "dataRoot"
+                      },
+                      "value": {
+                        "type": "Literal",
+                        "value": "./data",
+                        "raw": "\"./data\""
+                      },
+                      "kind": "init",
+                      "method": false,
+                      "shorthand": false,
+                      "computed": false
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "type": "VariableDeclaration",
+            "kind": "const",
+            "declarations": [
+              {
+                "type": "VariableDeclarator",
+                "id": {
+                  "type": "Identifier",
+                  "name": "app"
+                },
+                "init": {
+                  "type": "NewExpression",
+                  "callee": {
+                    "type": "Identifier",
+                    "name": "Hono"
+                  },
+                  "arguments": []
+                }
+              }
+            ]
+          },
+          {
+            "type": "ExpressionStatement",
+            "expression": {
+              "type": "CallExpression",
+              "callee": {
+                "type": "MemberExpression",
+                "object": {
+                  "type": "Identifier",
+                  "name": "app"
+                },
+                "property": {
+                  "type": "Identifier",
+                  "name": "use"
+                },
+                "computed": false,
+                "optional": false
+              },
+              "arguments": [
+                {
+                  "type": "Literal",
+                  "value": "/*",
+                  "raw": "'/*'"
+                },
+                {
+                  "type": "CallExpression",
+                  "callee": {
+                    "type": "Identifier",
+                    "name": "serveStatic"
+                  },
+                  "arguments": [
+                    {
+                      "type": "ObjectExpression",
+                      "properties": [
+                        {
+                          "type": "Property",
+                          "key": {
+                            "type": "Identifier",
+                            "name": "root"
+                          },
+                          "value": {
+                            "type": "Literal",
+                            "value": "./public",
+                            "raw": "'./public'"
+                          },
+                          "kind": "init",
+                          "method": false,
+                          "shorthand": false,
+                          "computed": false
+                        }
+                      ]
+                    }
+                  ],
+                  "optional": false
+                }
+              ],
+              "optional": false
+            }
+          },
+          {
+            "type": "ExportDefaultDeclaration",
+            "declaration": {
+              "type": "Identifier",
+              "name": "app"
+            }
+          }
+        ]
+      },
+      "simple": {
+        "type": "Program",
+        "sourceType": "module",
+        "body": [
+          {
+            "type": "ImportDeclaration",
+            "specifiers": [
+              {
+                "type": "ImportSpecifier",
+                "imported": {
+                  "type": "Identifier",
+                  "name": "Hono"
+                },
+                "local": {
+                  "type": "Identifier",
+                  "name": "Hono"
+                }
+              }
+            ],
+            "source": {
+              "type": "Literal",
+              "value": "hono",
+              "raw": "\"hono\""
+            }
+          },
+          {
+            "type": "ImportDeclaration",
+            "specifiers": [
+              {
+                "type": "ImportSpecifier",
+                "imported": {
+                  "type": "Identifier",
+                  "name": "serveStatic"
+                },
+                "local": {
+                  "type": "Identifier",
+                  "name": "serveStatic"
+                }
+              }
+            ],
+            "source": {
+              "type": "Literal",
+              "value": "@hono/node-server/serve-static",
+              "raw": "'@hono/node-server/serve-static'"
+            }
+          },
+          {
+            "type": "VariableDeclaration",
+            "kind": "const",
+            "declarations": [
+              {
+                "type": "VariableDeclarator",
+                "id": {
+                  "type": "Identifier",
+                  "name": "app"
+                },
+                "init": {
+                  "type": "NewExpression",
+                  "callee": {
+                    "type": "Identifier",
+                    "name": "Hono"
+                  },
+                  "arguments": []
+                }
+              }
+            ]
+          },
+          {
+            "type": "ExpressionStatement",
+            "expression": {
+              "type": "CallExpression",
+              "callee": {
+                "type": "MemberExpression",
+                "object": {
+                  "type": "Identifier",
+                  "name": "app"
+                },
+                "property": {
+                  "type": "Identifier",
+                  "name": "use"
+                },
+                "computed": false,
+                "optional": false
+              },
+              "arguments": [
+                {
+                  "type": "Literal",
+                  "value": "/*",
+                  "raw": "'/*'"
+                },
+                {
+                  "type": "CallExpression",
+                  "callee": {
+                    "type": "Identifier",
+                    "name": "serveStatic"
+                  },
+                  "arguments": [
+                    {
+                      "type": "ObjectExpression",
+                      "properties": [
+                        {
+                          "type": "Property",
+                          "key": {
+                            "type": "Identifier",
+                            "name": "root"
+                          },
+                          "value": {
+                            "type": "Literal",
+                            "value": "./public",
+                            "raw": "'./public'"
+                          },
+                          "kind": "init",
+                          "method": false,
+                          "shorthand": false,
+                          "computed": false
+                        }
+                      ]
+                    }
+                  ],
+                  "optional": false
+                }
+              ],
+              "optional": false
+            }
+          },
+          {
+            "type": "ExportDefaultDeclaration",
+            "declaration": {
+              "type": "Identifier",
+              "name": "app"
+            }
+          }
+        ]
+      }
+    },
+    "routes": {
+      "sendInput": {
+        "type": "Program",
+        "sourceType": "module",
+        "body": [
+          {
+            "type": "ImportDeclaration",
+            "specifiers": [
+              {
+                "type": "ImportSpecifier",
+                "imported": {
+                  "type": "Identifier",
+                  "name": "Hono"
+                },
+                "local": {
+                  "type": "Identifier",
+                  "name": "Hono"
+                }
+              }
+            ],
+            "source": {
+              "type": "Literal",
+              "value": "hono",
+              "raw": "\"hono\""
+            }
+          },
+          {
+            "type": "ExportDefaultDeclaration",
+            "declaration": {
+              "type": "FunctionDeclaration",
+              "id": {
+                "type": "Identifier",
+                "name": "routes"
+              },
+              "params": [
+                {
+                  "type": "AssignmentPattern",
+                  "left": {
+                    "type": "Identifier",
+                    "name": "input"
+                  },
+                  "right": {
+                    "type": "ObjectExpression",
+                    "properties": []
+                  }
+                }
+              ],
+              "generator": false,
+              "async": false,
+              "expression": false,
+              "body": {
+                "type": "BlockStatement",
+                "body": [
+                  {
+                    "type": "VariableDeclaration",
+                    "kind": "const",
+                    "declarations": [
+                      {
+                        "type": "VariableDeclarator",
+                        "id": {
+                          "type": "Identifier",
+                          "name": "routes"
+                        },
+                        "init": {
+                          "type": "NewExpression",
+                          "callee": {
+                            "type": "Identifier",
+                            "name": "Hono"
+                          },
+                          "arguments": []
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ReturnStatement",
+                    "argument": {
+                      "type": "Identifier",
+                      "name": "routes"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "simple": {
+        "type": "Program",
+        "sourceType": "module",
+        "body": [
+          {
+            "type": "ImportDeclaration",
+            "specifiers": [
+              {
+                "type": "ImportSpecifier",
+                "imported": {
+                  "type": "Identifier",
+                  "name": "Hono"
+                },
+                "local": {
+                  "type": "Identifier",
+                  "name": "Hono"
+                }
+              }
+            ],
+            "source": {
+              "type": "Literal",
+              "value": "hono"
+            }
+          },
+          {
+            "type": "VariableDeclaration",
+            "kind": "const",
+            "declarations": [
+              {
+                "type": "VariableDeclarator",
+                "id": {
+                  "type": "Identifier",
+                  "name": "hono"
+                },
+                "init": {
+                  "type": "NewExpression",
+                  "callee": {
+                    "type": "Identifier",
+                    "name": "Hono"
+                  },
+                  "arguments": []
+                }
+              }
+            ]
+          },
+          {
+            "type": "ExportDefaultDeclaration",
+            "declaration": {
+              "type": "Identifier",
+              "name": "hono"
+            }
+          }
+        ]
+      }
+    },
+    "endPoints": {
+      "sendInput": {
+        "type": "Program",
+        "sourceType": "module",
+        "body": [
+          {
+            "type": "ImportDeclaration",
+            "specifiers": [
+              {
+                "type": "ImportSpecifier",
+                "imported": {
+                  "type": "Identifier",
+                  "name": "Hono"
+                },
+                "local": {
+                  "type": "Identifier",
+                  "name": "Hono"
+                }
+              }
+            ],
+            "source": {
+              "type": "Literal",
+              "value": "hono",
+              "raw": "\"hono\""
+            }
+          },
+          {
+            "type": "ExportDefaultDeclaration",
+            "declaration": {
+              "type": "FunctionDeclaration",
+              "id": {
+                "type": "Identifier",
+                "name": "routes"
+              },
+              "params": [
+                {
+                  "type": "AssignmentPattern",
+                  "left": {
+                    "type": "Identifier",
+                    "name": "input"
+                  },
+                  "right": {
+                    "type": "ObjectExpression",
+                    "properties": []
+                  }
+                }
+              ],
+              "generator": false,
+              "async": false,
+              "expression": false,
+              "body": {
+                "type": "BlockStatement",
+                "body": [
+                  {
+                    "type": "VariableDeclaration",
+                    "kind": "const",
+                    "declarations": [
+                      {
+                        "type": "VariableDeclarator",
+                        "id": {
+                          "type": "Identifier",
+                          "name": "routes"
+                        },
+                        "init": {
+                          "type": "NewExpression",
+                          "callee": {
+                            "type": "Identifier",
+                            "name": "Hono"
+                          },
+                          "arguments": []
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ReturnStatement",
+                    "argument": {
+                      "type": "Identifier",
+                      "name": "routes"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "layouts": {
+    "app": {
+      "sendInput": {
+        "indent": "  ",
+        "lineEnd": "\n",
+        "leadingBlankLines": 0,
+        "trailingNewline": false,
+        "blankLinesBefore": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "simple": {
+        "indent": "  ",
+        "lineEnd": "\n",
+        "leadingBlankLines": 0,
+        "trailingNewline": false,
+        "blankLinesBefore": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "routes": {
+      "sendInput": {
+        "indent": "  ",
+        "lineEnd": "\n",
+        "leadingBlankLines": 0,
+        "trailingNewline": false,
+        "blankLinesBefore": [
+          0,
+          1
+        ]
+      },
+      "simple": {
+        "indent": "  ",
+        "lineEnd": "\n",
+        "leadingBlankLines": 0,
+        "trailingNewline": false,
+        "blankLinesBefore": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    "endPoints": {
+      "sendInput": {
+        "indent": "  ",
+        "lineEnd": "\n",
+        "leadingBlankLines": 0,
+        "trailingNewline": false,
+        "blankLinesBefore": [
+          0,
+          1
+        ]
+      }
+    }
+  }
+}

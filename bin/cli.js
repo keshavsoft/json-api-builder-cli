@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { startServer as startV1 } from "../src/v1/index.js";
 import { startServer as startV2 } from "../src/v2/index.js";
+import { startServer as startV3 } from "../src/v3/index.js";
+import { startServer as startV4 } from "../src/v4/index.js";
 
 function parsePort(argv) {
     const portFlagIndex = argv.findIndex((arg) => arg === "--port" || arg === "-p");
@@ -21,11 +23,17 @@ function parsePort(argv) {
 }
 
 const args = process.argv.slice(2);
-const useV1 = args.includes("--v1");
 const rootDir = process.cwd();
 const port = parsePort(args);
 
-const start = useV1 ? startV1 : startV2;
+let start = startV4;
+if (args.includes("--v1")) {
+    start = startV1;
+} else if (args.includes("--v2")) {
+    start = startV2;
+} else if (args.includes("--v3")) {
+    start = startV3;
+}
 
 start({ rootDir, port }).catch((err) => {
     console.error("Failed to start json-api-builder-cli:", err.message);
