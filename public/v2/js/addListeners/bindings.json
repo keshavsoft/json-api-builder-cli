@@ -1,0 +1,17 @@
+[
+  {
+    "event": "click",
+    "selector": "#refreshTreeButtonId",
+    "action": "refreshTreeAction"
+  },
+  {
+    "event": "click",
+    "selector": "#copyTreeButtonId",
+    "action": "copyTreeAction"
+  },
+  {
+    "event": "click",
+    "selector": "#downloadTreeButtonId",
+    "action": "downloadTreeAction"
+  }
+]

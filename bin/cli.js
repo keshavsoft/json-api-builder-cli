@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-import { startServer } from "../src/v1/index.js";
+import { startServer as startV1 } from "../src/v1/index.js";
+import { startServer as startV2 } from "../src/v2/index.js";
 
 function parsePort(argv) {
     const portFlagIndex = argv.findIndex((arg) => arg === "--port" || arg === "-p");
@@ -19,10 +20,14 @@ function parsePort(argv) {
     return 3000;
 }
 
+const args = process.argv.slice(2);
+const useV1 = args.includes("--v1");
 const rootDir = process.cwd();
-const port = parsePort(process.argv.slice(2));
+const port = parsePort(args);
 
-startServer({ rootDir, port }).catch((err) => {
+const start = useV1 ? startV1 : startV2;
+
+start({ rootDir, port }).catch((err) => {
     console.error("Failed to start json-api-builder-cli:", err.message);
     process.exit(1);
 });

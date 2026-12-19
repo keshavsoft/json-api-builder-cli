@@ -1,15 +1,16 @@
 {
   "name": "json-api-builder-cli",
-  "version": "1.0.0",
+  "version": "1.2.1",
   "description": "npx CLI that scans process.cwd() recursively as JSON and serves a local Monaco Editor UI.",
   "type": "module",
   "bin": {
     "json-api-builder-cli": "./bin/cli.js"
   },
-  "main": "./src/v1/index.js",
+  "main": "./src/v2/index.js",
   "exports": {
-    ".": "./src/v1/index.js",
-    "./v1": "./src/v1/index.js"
+    ".": "./src/v2/index.js",
+    "./v1": "./src/v1/index.js",
+    "./v2": "./src/v2/index.js"
   },
   "files": [
     "bin",
