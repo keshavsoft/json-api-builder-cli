@@ -1,6 +1,6 @@
 {
   "name": "json-api-builder-cli",
-  "version": "1.5.1",
+  "version": "1.11.1",
   "description": "npx CLI that scans process.cwd() recursively as JSON and serves a local Monaco Editor UI.",
   "type": "module",
   "bin": {
@@ -56,6 +56,6 @@
     "acorn": "^8.19.2",
     "astring": "^1.9.0",
     "json-api-builder-input-snippets": "^1.0.0",
-    "json-api-builder-input-templates": "^1.1.1"
+    "json-api-builder-input-templates": "^1.2.0"
   }
 }
