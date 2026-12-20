@@ -1,0 +1,40 @@
+.explorer-tree {
+    flex: 1;
+    overflow: auto;
+    padding: 6px 0;
+}
+
+.tree-node {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+    padding: 5px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.tree-node:hover {
+    background: #edf3fb;
+}
+
+.tree-node.selected {
+    background: #dbeafe;
+    color: var(--blue-dark);
+    font-weight: 600;
+}
+
+.tree-node.is-file {
+    color: #334155;
+}
+
+.tree-icon {
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+}

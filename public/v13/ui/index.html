@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>json-api-builder-cli · v13 UI Builder</title>
+    <link rel="stylesheet" href="../styles/index.css">
+    <link rel="stylesheet" href="../shared/nav.css">
+</head>
+
+<body class="theme-ui">
+    <header class="topbar">
+        <div class="brand-group">
+            <span class="brand">json-api-builder-cli</span>
+            <span class="badge">v13 · ui</span>
+            <nav class="space-nav" aria-label="Studio spaces">
+                <a href="/" class="space-nav-pill pill-backend">Backend</a>
+                <a href="/runner/" class="space-nav-pill pill-runner">Runner</a>
+                <a href="/ui/" class="space-nav-pill pill-ui is-active">UI</a>
+            </nav>
+            <span id="uiRootPathId" class="root-path">public/</span>
+        </div>
+        <div class="actions">
+            <button id="refreshUiBtnId" class="btn" type="button">Refresh</button>
+            <a href="http://localhost:3001/" target="_blank" rel="noopener" class="btn primary" style="text-decoration:none;">Open Preview ↗</a>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <aside class="explorer" aria-label="public folder explorer">
+            <div class="explorer-toolbar">
+                <button id="createPublicFolderBtnId" class="btn primary" type="button">+ public/</button>
+                <button id="createIndexHtmlBtnId" class="btn primary" type="button">+ index.html</button>
+                <button id="createStylesCssBtnId" class="btn" type="button">+ styles.css</button>
+                <button id="createAppJsBtnId" class="btn" type="button">+ app.js</button>
+            </div>
+            <div class="target-bar">
+                Scope: <code>public/</code>
+            </div>
+            <div id="uiFileListId" class="explorer-tree"></div>
+            <footer id="uiLeftFooterId" class="left-footer">0 files in public/</footer>
+        </aside>
+
+        <section class="editor-pane">
+            <div class="status-bar">
+                <span id="uiStatusTextId">Ready — manage frontend files inside public/</span>
+                <div class="status-bar-right">
+                    <span id="uiEditorModeId">HTML · CSS · JS</span>
+                    <button id="uiSaveFileBtnId" class="btn primary" type="button" hidden>Save</button>
+                    <button id="uiDeleteFileBtnId" class="btn danger" type="button" hidden>Delete</button>
+                </div>
+            </div>
+            <div id="uiEditorId" class="editor" aria-label="UI Monaco Editor"></div>
+            <footer class="right-footer">
+                <span id="uiRightFooterFileId">No file selected</span>
+                <span id="uiRightFooterMetaId">public/</span>
+            </footer>
+        </section>
+    </main>
+
+    <footer class="bottom-footer">
+        <span>json-api-builder-cli · v13 · ui (public/)</span>
+        <span id="uiBottomStatusId">BroadcastChannel: connected</span>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

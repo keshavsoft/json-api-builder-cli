@@ -1,0 +1,79 @@
+/* Shared 3-space navigation pills & visual theme tokens */
+.space-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.06);
+    padding: 3px;
+    border-radius: 999px;
+    margin-left: 10px;
+}
+
+.space-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #475569;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.space-nav-pill:hover {
+    background: rgba(255, 255, 255, 0.75);
+    color: #0f172a;
+}
+
+/* Backend space — Blue identity */
+.theme-backend .space-nav-pill.is-active,
+.space-nav-pill.pill-backend.is-active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.theme-backend .topbar {
+    border-bottom: 2px solid #2563eb;
+    background: #eff6ff;
+}
+
+.theme-backend .badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* Runner space — Green identity */
+.theme-runner .space-nav-pill.is-active,
+.space-nav-pill.pill-runner.is-active {
+    background: #059669;
+    color: #ffffff;
+}
+
+.theme-runner .topbar {
+    border-bottom: 2px solid #059669;
+    background: #ecfdf5;
+}
+
+.theme-runner .badge {
+    background: #d1fae5;
+    color: #047857;
+}
+
+/* UI / Public space — Purple identity */
+.theme-ui .space-nav-pill.is-active,
+.space-nav-pill.pill-ui.is-active {
+    background: #7c3aed;
+    color: #ffffff;
+}
+
+.theme-ui .topbar {
+    border-bottom: 2px solid #7c3aed;
+    background: #f5f3ff;
+}
+
+.theme-ui .badge {
+    background: #ede9fe;
+    color: #6d28d9;
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>json-api-builder-cli · v13 Runner</title>
+    <link rel="stylesheet" href="./styles/index.css">
+    <link rel="stylesheet" href="../shared/nav.css">
+</head>
+
+<body class="theme-runner">
+    <header class="topbar">
+        <div class="brand-group">
+            <span class="brand">json-api-builder-cli</span>
+            <span class="badge">v13 · runner</span>
+            <nav class="space-nav" aria-label="Studio spaces">
+                <a href="/" class="space-nav-pill pill-backend">Backend</a>
+                <a href="/runner/" class="space-nav-pill pill-runner is-active">Runner</a>
+                <a href="/ui/" class="space-nav-pill pill-ui">UI</a>
+            </nav>
+            <span id="runnerStatusPillId" class="status-pill stopped">Stopped</span>
+            <span id="depsStatusPillId" class="status-pill stopped" title="node_modules status">deps: ?</span>
+        </div>
+        <div class="actions">
+            <button id="checkDepsBtnId" class="btn" type="button">Check deps</button>
+            <button id="npmInstallBtnId" class="btn" type="button">npm i</button>
+            <button id="npmReinstallBtnId" class="btn danger" type="button" title="Delete node_modules and run npm install">Reinstall</button>
+            <span class="divider"></span>
+            <button id="startServerBtnId" class="btn primary" type="button">Start Server</button>
+            <button id="stopServerBtnId" class="btn danger" type="button" hidden>Stop</button>
+            <span class="divider"></span>
+            <select id="endpointSelectId" class="endpoint-select" aria-label="Select endpoint"></select>
+            <button id="showEndpointBtnId" class="btn primary" type="button">Show</button>
+        </div>
+    </header>
+
+    <main class="runner-workspace">
+        <aside class="log-pane" aria-label="Server activity log">
+            <div class="pane-header">
+                <span>Server &amp; Builder Log</span>
+                <button id="clearLogBtnId" class="btn" type="button">Clear</button>
+            </div>
+            <pre id="runnerLogId" class="log-output">Waiting for server start...</pre>
+            <footer id="runnerLogFooterId" class="pane-footer">BroadcastChannel: connected</footer>
+        </aside>
+
+        <section class="response-pane" aria-label="Endpoint JSON response">
+            <div class="pane-header">
+                <span id="responseHeaderId">Select an endpoint and click Show</span>
+                <span id="responseMetaId">Ready</span>
+            </div>
+            <div id="responseEditorId" class="editor"></div>
+            <footer class="pane-footer">
+                <span id="responseFooterUrlId">http://localhost:3001</span>
+                <span id="responseFooterStatsId">json</span>
+            </footer>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>
