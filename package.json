@@ -6,9 +6,9 @@
   "bin": {
     "json-api-builder-cli": "./bin/cli.js"
   },
-  "main": "./src/v8/index.js",
+  "main": "./src/v9/index.js",
   "exports": {
-    ".": "./src/v8/index.js",
+    ".": "./src/v9/index.js",
     "./v1": "./src/v1/index.js",
     "./v2": "./src/v2/index.js",
     "./v3": "./src/v3/index.js",
@@ -16,7 +16,8 @@
     "./v5": "./src/v5/index.js",
     "./v6": "./src/v6/index.js",
     "./v7": "./src/v7/index.js",
-    "./v8": "./src/v8/index.js"
+    "./v8": "./src/v8/index.js",
+    "./v9": "./src/v9/index.js"
   },
   "files": [
     "bin",

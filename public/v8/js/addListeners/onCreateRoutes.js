@@ -1,5 +1,6 @@
 import { postRoutes } from "../api/postRoutes.js";
 import { applyTree } from "../tree/applyTree.js";
+import { openFileInEditor } from "../editors/openFileInEditor.js";
 import { state, setStatus } from "../state.js";
 
 export function onCreateRoutes() {
@@ -14,7 +15,8 @@ export function onCreateRoutes() {
             const hookMsg = data.hook?.hooked
                 ? ` · hooked into ${data.hook.parent} (${data.hook.routePath})`
                 : data.hook?.reason ? ` · ${data.hook.reason}` : "";
-            setStatus(`${data.created ? "Created" : "Already exists"}: ${data.path}${hookMsg}`);
+            const label = data.created ? "Created" : "Already exists";
+            await openFileInEditor(data.path, `${label}${hookMsg}`);
         } catch (err) {
             setStatus(`Create routes.js failed: ${err.message}`);
         }

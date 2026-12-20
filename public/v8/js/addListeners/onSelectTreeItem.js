@@ -1,5 +1,4 @@
-import { fetchFile } from "../api/fetchFile.js";
-import { showFile } from "../editors/showFile.js";
+import { openFileInEditor } from "../editors/openFileInEditor.js";
 import { showJson } from "../editors/showJson.js";
 import { renderTree } from "../tree/renderTree.js";
 import { updateTargetBar } from "../tree/updateTargetBar.js";
@@ -15,10 +14,7 @@ export function onSelectTreeItem() {
 
         if (type === "file") {
             try {
-                const data = await fetchFile(relPath);
-                showFile(data.path, data.content);
-                renderTree(state.treeJson);
-                setStatus(`Opened file: ${data.path}`);
+                await openFileInEditor(relPath);
             } catch (err) {
                 setStatus(`Open file failed: ${err.message}`);
             }

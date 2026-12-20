@@ -7,6 +7,7 @@ import { startServer as startV5 } from "../src/v5/index.js";
 import { startServer as startV6 } from "../src/v6/index.js";
 import { startServer as startV7 } from "../src/v7/index.js";
 import { startServer as startV8 } from "../src/v8/index.js";
+import { startServer as startV9 } from "../src/v9/index.js";
 
 function parsePort(argv) {
     const portFlagIndex = argv.findIndex((arg) => arg === "--port" || arg === "-p");
@@ -30,7 +31,7 @@ const args = process.argv.slice(2);
 const rootDir = process.cwd();
 const port = parsePort(args);
 
-let start = startV8;
+let start = startV9;
 if (args.includes("--v1")) {
     start = startV1;
 } else if (args.includes("--v2")) {
@@ -45,6 +46,8 @@ if (args.includes("--v1")) {
     start = startV6;
 } else if (args.includes("--v7")) {
     start = startV7;
+} else if (args.includes("--v8")) {
+    start = startV8;
 }
 
 start({ rootDir, port }).catch((err) => {
