@@ -1,0 +1,21 @@
+import { onRefresh } from "./onRefresh.js";
+import { onCopyJson } from "./onCopyJson.js";
+import { onDownloadTree } from "./onDownloadTree.js";
+import { onCreateApp } from "./onCreateApp.js";
+import { onCreateFolder } from "./onCreateFolder.js";
+import { onCreateFile } from "./onCreateFile.js";
+import { onCreateRoutes } from "./onCreateRoutes.js";
+import { onCreateEndpoints } from "./onCreateEndpoints.js";
+import { onSelectTreeItem } from "./onSelectTreeItem.js";
+
+export function bindListeners() {
+    onRefresh();
+    onCopyJson();
+    onDownloadTree();
+    onCreateApp();
+    onCreateFolder();
+    onCreateFile();
+    onCreateRoutes();
+    onCreateEndpoints();
+    onSelectTreeItem();
+}

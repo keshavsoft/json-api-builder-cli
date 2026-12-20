@@ -1,0 +1,16 @@
+.explorer {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--line);
+    background: #fafcff;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+@media (max-width: 720px) {
+    .explorer {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+    }
+}
