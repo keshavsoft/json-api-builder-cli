@@ -1,0 +1,13 @@
+.workspace {
+    display: grid;
+    grid-template-columns: var(--left-pane-width) minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+}
+
+@media (max-width: 720px) {
+    .workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: 260px minmax(0, 1fr);
+    }
+}
