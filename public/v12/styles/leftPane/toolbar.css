@@ -1,0 +1,11 @@
+.explorer-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.explorer-toolbar .btn {
+    flex: 1 1 auto;
+}
